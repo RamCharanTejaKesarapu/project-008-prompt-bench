@@ -214,7 +214,7 @@ function renderHero(suite, analytics) {
       <div class="kpi-cell">
         <div class="kpi-label">Δ vs Baseline (${esc(cand?.shortCode || "—")})</div>
         <div class="kpi-value" style="color:${sig?.meanDiff > 0 ? "var(--pass)" : sig?.meanDiff < 0 ? "var(--fail)" : "var(--ink)"}">${sig ? `${sig.meanDiff >= 0 ? "+" : ""}${sig.meanDiff.toFixed(2)}` : "0.00"}</div>
-        <div class="kpi-sub">${sig ? `p=${formatPValue(sig.pValue)} · d=${sig.cohensD.toFixed(2)}` : "—"}</div>
+        <div class="kpi-sub">${sig ? `${sig.pValue < 0.001 ? "p<0.001" : `p=${formatPValue(sig.pValue)}`} · d=${sig.cohensD.toFixed(2)}` : "—"}</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">Lowest Cost / 1K</div>

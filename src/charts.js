@@ -191,7 +191,7 @@ export function renderForestPlotSvg(variantStats, vsBaseline) {
       <line x1="${xHi.toFixed(1)}" y1="${cy - 6}" x2="${xHi.toFixed(1)}" y2="${cy + 6}" stroke="${statusCol}" stroke-width="2" />
       <rect x="${(xM - 5).toFixed(1)}" y="${cy - 5}" width="10" height="10" rx="2" fill="var(${c.colorToken})" stroke="var(--surface)" stroke-width="1.5" />
       <text x="${W - pad.right + 12}" y="${cy - 2}" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">${sig.meanDiff >= 0 ? "+" : ""}${sig.meanDiff.toFixed(2)} (d=${sig.cohensD.toFixed(2)})</text>
-      <text x="${W - pad.right + 12}" y="${cy + 12}" fill="${statusCol}" font-size="10" font-family="var(--font-mono)">p=${sig.pValue < 0.001 ? "<0.001" : sig.pValue.toFixed(3)} ${sig.significant ? "★ sig" : "n.s."}</text>
+      <text x="${W - pad.right + 12}" y="${cy + 12}" fill="${statusCol}" font-size="10" font-family="var(--font-mono)">${sig.pValue < 0.001 ? "p<0.001" : `p=${sig.pValue.toFixed(3)}`} ${sig.significant ? "★ sig" : "n.s."}</text>
     </g>`;
   }).join("");
 

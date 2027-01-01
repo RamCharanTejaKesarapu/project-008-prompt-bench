@@ -1007,7 +1007,11 @@ td.num, th.num { text-align: right; }
 
 @media (max-width: 440px) {
   .hide-xs { display: none; }
-  .select-compact { max-width: 140px; }
+  .topbar-inner { gap: 6px; padding: 8px 10px; }
+  .topbar-controls { gap: 5px; flex: 1; justify-content: flex-end; min-width: 0; }
+  .brand-name { font-size: 14.5px; }
+  .select-compact { max-width: 108px; min-width: 0; flex: 1 1 auto; }
+  .btn-icon, .btn-icon-label { min-width: 30px; height: 30px; padding: 0 6px; }
   .kpi-grid { grid-template-columns: minmax(0, 1fr); }
   .diff-line { grid-template-columns: 24px 24px 16px minmax(0, 1fr); font-size: 11px; }
 }
