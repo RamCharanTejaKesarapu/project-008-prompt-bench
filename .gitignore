@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+qa_report.json
+.qa_meta.json
+*.log

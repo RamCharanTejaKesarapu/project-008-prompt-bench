@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <meta name="description" content="PromptBench — precision side-by-side system-prompt evaluation, statistical inference, static linter, blind Elo arena, and CI release-gate workbench." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101318'/%3E%3Crect x='6' y='8' width='6' height='16' rx='2' fill='%231D4ED8'/%3E%3Crect x='13' y='5' width='6' height='22' rx='2' fill='%23047857'/%3E%3Crect x='20' y='11' width='6' height='13' rx='2' fill='%23B45309'/%3E%3C/svg%3E"
+  />
+  <title>PromptBench — System-Prompt Evaluation Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to workbench</a>
+  <div class="spectrum-rail" aria-hidden="true"></div>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="5" width="5" height="14" rx="1.5" fill="var(--var-a)" />
+            <rect x="9.5" y="2" width="5" height="20" rx="1.5" fill="var(--var-b)" />
+            <rect x="17" y="8" width="5" height="11" rx="1.5" fill="var(--var-c)" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">PromptBench</span>
+          <span class="brand-tag">DAY 008 / 365</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="sr-only" for="suite-select">Evaluation suite</label>
+        <select id="suite-select" class="select-compact" aria-label="Evaluation suite"></select>
+
+        <label class="sr-only" for="tier-select">Model pricing tier</label>
+        <select id="tier-select" class="select-compact hide-xs" aria-label="Model pricing tier"></select>
+
+        <button type="button" id="btn-cmdk" class="btn-icon-label" title="Command Palette (Cmd/Ctrl+K)" aria-label="Open command palette">
+          <span class="hide-sm">Commands</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button type="button" id="btn-share" class="btn-icon hide-xs" title="Copy shareable link" aria-label="Copy shareable link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-theme" class="btn-icon" title="Toggle light/dark theme (T)" aria-label="Toggle light and dark theme">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tab-rail" role="tablist" aria-label="Workbench views">
+      <div class="tab-rail-inner" id="nav-tabs"></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <div id="view-root"></div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>PromptBench</strong> · Project 008 / 365 · Zero-backend AI Evaluation Instrument
+      </div>
+      <div class="footer-meta">
+        <span>CSP Locked (<code>connect-src 'self'</code>)</span>
+        <span>·</span>
+        <span>Zero External Trackers</span>
+        <span>·</span>
+        <button type="button" class="link-btn" id="btn-reset-demo">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Dialog -->
+  <div id="cmdk-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog cmdk-dialog" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+      <div class="cmdk-head">
+        <label id="cmdk-title" class="sr-only" for="cmdk-input">Search commands</label>
+        <input id="cmdk-input" type="text" placeholder="Jump to view, suite, test case, or action…" autocomplete="off" />
+        <button type="button" class="btn-ghost-sm" id="btn-cmdk-close" aria-label="Close command palette">Esc</button>
+      </div>
+      <ul id="cmdk-list" class="cmdk-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Live toast region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
